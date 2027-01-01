@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: If you use the DGPCD dataset, you must cite the paper listed under preferred-citation.
+type: dataset
+title: 'DGPCD: Dougong Point Cloud Dataset'
+authors:
+- family-names: Zhou
+  given-names: Caochenyu
+- family-names: Dong
+  given-names: Youqiang
+- family-names: Hou
+  given-names: Miaole
+url: https://github.com/Senlllin/DGPCD
+preferred-citation:
+  type: article
+  title: 'DGPCD: a benchmark for typical official-style Dougong in ancient Chinese wooden architecture'
+  authors:
+  - family-names: Zhou
+    given-names: Caochenyu
+  - family-names: Dong
+    given-names: Youqiang
+  - family-names: Hou
+    given-names: Miaole
+  journal: Heritage Science
+  year: 2024
+  month: 6
+  volume: 12
+  issue: 1
+  start: '201'
+  doi: 10.1186/s40494-024-01293-3
+  url: https://doi.org/10.1186/s40494-024-01293-3
+  date-published: '2024-06-13'

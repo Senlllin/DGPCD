@@ -1,54 +1,74 @@
-# DGPCD · Dougong Point Cloud Dataset | 斗栱点云数据集
+# DGPCD · Dougong Point Cloud Dataset
 
-**Dougong** is a system of interlocking wooden blocks and arms that supports the eaves of traditional Chinese buildings. The three examples below show how a bracket set with one *qiao* and one *ang* varies by location.
+**English** · [简体中文](README.zh-CN.md)　|　[Download](#download) · [Paper](#paper) · [Citation](#citation)
 
-[**斗栱**](https://www.dpm.org.cn/lemmas/241374.html)是中国传统木构建筑中承托屋檐的一组木构件，各构件通过榫卯层层咬合。下图展示了同为“单翘单昂”的斗栱在柱间、柱头和转角处的不同形态。
+DGPCD is a point cloud dataset of **dougong**, the interlocking wooden blocks and arms that support the eaves of traditional Chinese timber buildings. The three point clouds below show how the same arrangement of one *qiao* and one *ang* changes with its position on the building.
 
-![Three point clouds from the dataset, shown at different scales. 从左至右为平身科、柱头科和角科，分别缩放展示。](images/dougong.jpg)
+![Three examples from the download, shown at different scales, from left to right between columns, above a column and at a corner.](images/dougong.jpg)
 
-## Download | 数据下载
+## Download
 
-**[Baidu Netdisk · 百度网盘](https://pan.baidu.com/s/15HnsRlk7aPSSU3zgNmGJCA?pwd=7hix)**　`斗栱（原始）.7z`　·　Access code 提取码 `7hix`
+**[Baidu Netdisk](https://pan.baidu.com/s/15HnsRlk7aPSSU3zgNmGJCA?pwd=7hix)** · `斗栱（原始）.7z` · Access code `7hix`
 
-For confidentiality reasons, I can currently share only **point clouds sampled from 3D models I created manually**. The download excludes field laser scans and photogrammetric data.
+For confidentiality reasons, this release contains only **point clouds sampled from 3D models built manually by the author**. Field laser scans and photogrammetric data remain confidential.
 
-因数据保密，目前仅分享**本人手动建模后采样得到的斗栱点云**，不含现场激光扫描和摄影测量数据。
+**If you use this dataset, you must cite the [DGPCD paper](#citation).**
 
-| Folder 目录 | Type 类型 | Position 位置 | Files 文件数 |
+| Folder | Bracket type | Position | PLY files |
 | --- | --- | --- | ---: |
-| `psk` | Pingshenke 平身科 | Between columns 柱间 | 9 |
-| `ztk` | Zhutouke 柱头科 | Above a column 柱头 | 7 |
-| `zjk` | Jiaoke 角科 | At a corner 转角 | 5 |
-| `qt` | Other 其他 | Various positions 其他位置 | 9 |
+| `psk` | Pingshenke | Between columns | 9 |
+| `ztk` | Zhutouke | Above a column | 7 |
+| `zjk` | Jiaoke | At a corner | 5 |
+| `qt` | Other types | Various positions | 9 |
 
-The **30 PLY files** contain **27 distinct sets of XYZ coordinates**. Of these files, 18 also include surface normals. None contain per-point component labels.
+The 30 PLY files contain **27 distinct sets of XYZ coordinates**. Eighteen files also include surface normals. None contain per-point component labels.
 
-压缩包共有 **30 个 PLY 文件**，按 XYZ 坐标去重后为 **27 组点云**。所有文件都包含三维坐标，其中 18 个还包含法向量，均未提供逐点构件标签。
+## How to identify dougong
 
-## Components | 斗栱由哪些构件组成？
+Look at the columns in the photo. The *pingshenke* sits between them, the *zhutouke* sits above a column, and the *jiaoke* extends along both sides of the corner.
 
-The six component types below follow Figure 6 of the DGPCD paper.
+<img src="images/positions.jpg" width="620" alt="Three bracket positions outlined on a timber building, with a 3D model of each type.">
 
-以论文图 6 为例，可以从形状和位置区分这六类构件。
+*Figure 5. Bracket positions and corresponding 3D models.*
 
-| Component 构件 | How to recognize it | 识别特征 |
-| --- | --- | --- |
-| **Dou 斗** | A block with two grooves that cross at right angles. | 顶面开十字槽，承接两个方向的构件。 |
-| **Sheng 升** | A small block with a groove running in one direction. | 较小的木块，顶面开一字槽。 |
-| **Gong 栱** | A curved arm that runs parallel to the eaves. | 弓形横木，沿屋檐方向布置。 |
-| **Qiao 翘** | An arm that crosses the gong and projects outward. | 与栱交叉，向檐外挑出。 |
-| **Ang 昂** | A projecting arm with a tip that slopes downward. | 向外伸出，前端斜向下。 |
-| **Tou 头类** | Members with shaped ends, such as the *shuatou*. | 端部有特定造型的构件，如耍头。 |
+The paper groups the wooden parts into six classes.
+
+| Component | How to recognize it |
+| --- | --- |
+| **Dou** | A block with two grooves that cross at right angles. |
+| **Sheng** | A smaller block with a single groove. |
+| **Gong** | A curved arm running parallel to the eaves. |
+| **Qiao** | An arm that crosses the gong and projects outward. |
+| **Ang** | A projecting arm with a downward-sloping tip. |
+| **Tou** | A member with a shaped end, such as the *shuatou*. |
+
+<img src="images/components.jpg" width="480" alt="Six examples arranged in pairs, gong and qiao, ang and tou, sheng and dou.">
+
+*Figure 6. The six component classes used in the paper.*
+
+## Paper
+
+*Heritage Science* published the [open-access DGPCD paper](https://doi.org/10.1186/s40494-024-01293-3) on June 13, 2024. Overlapping wooden parts hide surfaces from scanners and cameras. The authors combined laser scans, multi-view photographs and 3D models to build a benchmark for identifying bracket types and reconstructing missing parts of point clouds.
+
+<img src="images/sources.jpg" width="570" alt="Laser scanning, multi-view photography and manual 3D modeling in the full study.">
+
+*Figure 3. The study used three data sources. The public point clouds come only from 3D modeling (bottom row).*
 
 <details>
-<summary>View the six components · 查看六类构件示意图</summary>
+<summary>View the paper’s point cloud completion experiment</summary>
 
-<img src="images/components.jpg" width="540" alt="Gong and Qiao, Ang and Tou, Sheng and Dou. 从上到下依次为栱与翘、昂与头类、升与斗。">
+<img src="images/completion.jpg" width="760" alt="Incomplete input, PCN, 3D-Capsule and PF-Net predictions, and ground truth for three bracket types.">
 
-Figure 6 · 图 6 © [Zhou, Dong & Hou (2024)](https://doi.org/10.1186/s40494-024-01293-3), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reproduced without changes. 原图未修改。
+*Figure 12. Each row compares the incomplete input, three model predictions and the reference point cloud. The experiment used both measured and simulated data.*
 
 </details>
 
-## Paper | 相关论文
+## Citation
 
-Caochenyu Zhou, Youqiang Dong & Miaole Hou (2024). [DGPCD: a benchmark for typical official-style Dougong in ancient Chinese wooden architecture](https://doi.org/10.1186/s40494-024-01293-3). *Heritage Science*, **12**, 201.
+**You must cite the following article when using this dataset.**
+
+Zhou, C., Dong, Y., & Hou, M. (2024). [DGPCD: a benchmark for typical official-style Dougong in ancient Chinese wooden architecture](https://doi.org/10.1186/s40494-024-01293-3). *Heritage Science, 12*, Article 201.
+
+[BibTeX](DGPCD.bib) · [DOI 10.1186/s40494-024-01293-3](https://doi.org/10.1186/s40494-024-01293-3)
+
+Figures 3, 5, 6 and 12 © [Zhou, Dong & Hou (2024)](https://doi.org/10.1186/s40494-024-01293-3). Reproduced without changes under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
